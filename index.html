@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f5f1ea" />
+<title>14 Tage. 14 Fragen. Ein ehrlicher Blick auf Jesus.</title>
+<meta name="description" content="14 kurze Impulse für Urlaub, Gespräche und echte Reflexion über Leben, Glauben, Zweifel und Jesus." />
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --bg:#f5f1ea;
+  --bg-soft:#efe9df;
+  --surface:#ffffff;
+  --ink:#1f1d1a;
+  --ink-soft:#4a4641;
+  --muted:#857f76;
+  --line:rgba(31,29,26,.10);
+  --accent:#a05a2c;        /* warmes Terrakotta */
+  --accent-soft:#e8d9c8;
+  --done:#5b7a52;          /* gedämpftes Grün */
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(31,29,26,.06);
+  --maxw:680px;
+}
+[data-theme="dark"]{
+  --bg:#15140f;
+  --bg-soft:#1b1a15;
+  --surface:#1f1d18;
+  --ink:#f1ece2;
+  --ink-soft:#cdc6b8;
+  --muted:#8a8473;
+  --line:rgba(241,236,226,.10);
+  --accent:#d99a6c;
+  --accent-soft:#3a2d22;
+  --done:#8fb083;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  line-height:1.6;
+  font-size:17px;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:24px 20px 80px}
+header.top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px;
+  max-width:var(--maxw);margin:0 auto;
+  position:sticky;top:0;z-index:10;
+  background:color-mix(in srgb,var(--bg) 88%, transparent);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{font-weight:600;letter-spacing:.2px;font-size:15px;color:var(--ink-soft)}
+.brand b{color:var(--ink);font-weight:700}
+.icon-btn{
+  background:transparent;border:1px solid var(--line);
+  width:38px;height:38px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .2s ease, transform .15s ease;
+}
+.icon-btn:hover{background:var(--bg-soft)}
+.icon-btn:active{transform:scale(.96)}
+
+/* ---------- Typography ---------- */
+h1,h2,h3{font-weight:650;letter-spacing:-.01em;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(28px,7vw,40px)}
+h2{font-size:clamp(22px,5vw,28px)}
+h3{font-size:18px}
+p{margin:0 0 1em;color:var(--ink-soft)}
+.lead{font-size:18px;color:var(--ink-soft)}
+.kicker{
+  text-transform:uppercase;letter-spacing:.14em;font-size:12px;
+  color:var(--muted);font-weight:600;margin-bottom:10px;
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:32px 0 8px}
+.hero h1{margin-top:8px}
+.hero .sub{font-size:18px;color:var(--ink-soft);margin-bottom:24px}
+.intro{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
+  margin-bottom:24px;
+}
+
+/* ---------- Progress ---------- */
+.progress{
+  display:flex;align-items:center;gap:12px;
+  margin:18px 0 22px;font-size:14px;color:var(--muted);
+}
+.bar{flex:1;height:6px;background:var(--bg-soft);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar > span{display:block;height:100%;background:var(--accent);width:0%;transition:width .4s ease}
+
+/* ---------- Day grid (overview) ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+  margin-top:8px;
+}
+@media(min-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.day-tile{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:14px;
+  text-align:left;display:flex;flex-direction:column;gap:6px;
+  transition:transform .15s ease, border-color .2s ease, background .2s ease;
+}
+.day-tile:hover{border-color:var(--accent)}
+.day-tile:active{transform:scale(.98)}
+.day-tile .n{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.day-tile .t{font-weight:600;color:var(--ink);font-size:15px;line-height:1.3}
+.day-tile.done{background:var(--accent-soft)}
+.day-tile.done .t::after{content:" ✓";color:var(--done);font-weight:700}
+
+/* ---------- Day view ---------- */
+.day{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);
+  margin-top:14px;
+}
+.verse{
+  border-left:3px solid var(--accent);
+  background:var(--bg-soft);
+  padding:14px 16px;border-radius:8px;
+  font-style:italic;color:var(--ink);
+  margin:14px 0 18px;
+}
+.verse .ref{
+  display:block;margin-top:8px;font-style:normal;font-size:13px;
+  color:var(--muted);letter-spacing:.04em;
+}
+.section-label{
+  font-size:12px;text-transform:uppercase;letter-spacing:.14em;
+  color:var(--muted);font-weight:600;margin:22px 0 8px;
+}
+.questions{margin:0;padding-left:1.1em}
+.questions li{margin-bottom:8px;color:var(--ink-soft)}
+.challenge{
+  background:var(--accent-soft);border-radius:var(--radius-sm);
+  padding:14px 16px;color:var(--ink);
+}
+
+/* ---------- Buttons ---------- */
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);padding:12px 16px;border-radius:999px;
+  font-weight:600;font-size:15px;transition:all .15s ease;
+}
+.btn:hover{border-color:var(--ink-soft)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.primary:hover{opacity:.92}
+.btn.done{background:var(--done);color:#fff;border-color:var(--done)}
+
+/* ---------- Day nav ---------- */
+.daynav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:18px;gap:10px;
+}
+.daynav button{
+  flex:1;background:transparent;border:1px solid var(--line);
+  padding:12px;border-radius:var(--radius-sm);color:var(--ink-soft);
+  font-weight:500;
+}
+.daynav button:disabled{opacity:.35;cursor:not-allowed}
+.daynav button:hover:not(:disabled){background:var(--bg-soft)}
+
+/* ---------- Random question modal ---------- */
+.fab{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+  background:var(--ink);color:var(--bg);
+  border:none;border-radius:999px;padding:14px 18px;font-weight:600;
+  box-shadow:var(--shadow);z-index:20;font-size:14px;
+}
+.fab:active{transform:scale(.96)}
+.sheet{
+  position:fixed;inset:0;background:rgba(0,0,0,.4);
+  display:none;align-items:flex-end;justify-content:center;z-index:50;
+  padding:16px;
+}
+.sheet.open{display:flex;animation:fade .2s ease}
+.sheet .panel{
+  background:var(--surface);border-radius:20px;padding:24px;
+  max-width:var(--maxw);width:100%;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- Closing ---------- */
+.closing{
+  margin-top:28px;padding:24px;background:var(--accent-soft);
+  border-radius:var(--radius);
+}
+.closing h2{margin-top:0}
+
+footer{
+  text-align:center;color:var(--muted);font-size:13px;
+  padding:36px 20px 12px;
+}
+
+/* ---------- Hidden routing ---------- */
+.view{display:none}
+.view.active{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand"><b>14 Tage</b> · ein ehrlicher Blick</div>
+  <button class="icon-btn" id="themeBtn" aria-label="Dark Mode umschalten" title="Dark Mode">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HOME ============ -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="kicker">14 Impulse · Urlaubsausgabe</div>
+      <h1>14 Tage. 14 Fragen.<br/>Ein ehrlicher Blick auf Jesus.</h1>
+      <p class="sub">Kurze Impulse für Urlaub, Gespräche und echte Reflexion.</p>
+    </div>
+
+    <div class="intro">
+      <p>Das hier ist kein religiöses Programm und keine Prüfung. Es sind 14 kurze Impulse über Leben, Glauben, Zweifel und Jesus. Lies den Tagesimpuls, nimm dir einen Moment Zeit und sprich mit anderen darüber, wenn du möchtest.</p>
+    </div>
+
+    <div class="progress" aria-live="polite">
+      <div class="bar"><span id="bar"></span></div>
+      <div id="progressText">0 von 14 gelesen</div>
+    </div>
+
+    <button class="btn primary" id="continueBtn" style="width:100%;margin-bottom:8px">Weiterlesen</button>
+
+    <h2 style="margin-top:28px">Alle Tage</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ============ DAY VIEW ============ -->
+  <section class="view" id="view-day">
+    <button class="btn" id="backBtn" style="margin-bottom:14px">← Übersicht</button>
+    <div id="dayContainer"></div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section class="view" id="view-end">
+    <button class="btn" onclick="go('home')" style="margin-bottom:14px">← Übersicht</button>
+    <div class="closing">
+      <div class="kicker">Abschluss</div>
+      <h2>Danke, dass du dich darauf eingelassen hast.</h2>
+      <p>Vielleicht hast du jetzt mehr Fragen als vorher – das ist okay. Glaube beginnt oft nicht mit Sicherheit, sondern mit ehrlichem Suchen.</p>
+      <p>Wenn du magst: Sprich mit jemandem, dem du vertraust. Lies einen Abschnitt in einem Evangelium (z. B. Markus). Oder versuch ein ehrliches Gebet – auch wenn du nicht weißt, ob jemand zuhört.</p>
+    </div>
+    <footer>Gemacht für ein paar gute Tage. Kein Druck, keine Agenda.</footer>
+  </section>
+
+</main>
+
+<!-- Floating random question -->
+<button class="fab" id="fabBtn" title="Zufällige Gesprächsfrage">💬 Zufallsfrage</button>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="panel">
+    <div class="kicker">Gesprächsfrage</div>
+    <h3 id="randomQ" style="margin:6px 0 18px">…</h3>
+    <div class="btn-row">
+      <button class="btn" id="anotherBtn">Andere Frage</button>
+      <button class="btn primary" id="closeSheet">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   14 Tage – Inhalte
+   Bibelzitate: moderne, sinngemäße Übertragung in heutigem Deutsch
+   (eigene Formulierung in Anlehnung an gängige moderne Übersetzungen
+   wie Hoffnung für Alle / Neue Genfer Übersetzung / BasisBibel)
+   ========================================================= */
+const DAYS = [
+  {
+    n:1, title:"Warum überhaupt Glaube?",
+    intro:"Du baust gerade dein Leben auf – und manchmal taucht trotzdem die Frage auf: War’s das schon?",
+    ref:"Johannes 10,10",
+    verse:"„Ich bin gekommen, damit sie das Leben haben – und es in seiner ganzen Fülle haben.“",
+    impulse:"Viele Menschen bauen in ihren Zwanzigern ihr Leben auf: Job, Studium, Beziehung, Reisen, Freunde, Zukunft. Auf Instagram sieht das oft groß aus. Und trotzdem bleibt diese leise Frage: War’s das? Oder gibt es noch mehr? Christlicher Glaube beginnt nicht mit Regeln, einem Ehrenkodex oder einem Verein, dem man beitritt. Er beginnt mit einer Sehnsucht – nach etwas, das trägt, wenn der nächste Urlaub, das nächste Date oder das nächste Ziel vorbei ist. Jesus spricht hier nicht von „Religion“, sondern von Leben in Fülle. Nicht „mehr Leistung“, sondern „mehr Tiefe“.",
+    questions:[
+      "Wann fühlst du dich wirklich lebendig?",
+      "Was bedeutet für dich ein erfülltes Leben?",
+      "Was würdest du Gott fragen, wenn du sicher wüsstest, dass er zuhört?"
+    ],
+    challenge:"Heute einen Moment bewusst genießen – ohne Handy, ohne Ablenkung."
+  },
+  {
+    n:2, title:"Wer bin ich wirklich?",
+    intro:"Dein Wert hängt nicht an dem, was du erreichst.",
+    ref:"Psalm 139,13–16",
+    verse:"„Du hast mich geschaffen bis ins Innerste, du hast mich im Bauch meiner Mutter gebildet. Ich danke dir dafür, dass ich so wunderbar gemacht bin … Deine Augen haben mich gesehen, als ich noch gar nicht geformt war. Alle meine Tage waren in deinem Buch schon aufgeschrieben, bevor einer von ihnen begann.“",
+    impulse:"Wir definieren uns oft über Aussehen, Leistung, Beziehung, Karriere, Social Media oder Anerkennung. Das funktioniert eine Weile – bis etwas davon wegbricht. Der christliche Glaube sagt etwas erstaunlich Befreiendes: Dein Wert entsteht nicht erst durch das, was du erreichst. Du bist gesehen, gewollt und kein Zufallsprodukt. Das ist keine Beruhigungspille, sondern eine Einladung, anders auf sich selbst zu schauen – freundlicher, ehrlicher, weniger verkrampft.",
+    questions:[
+      "Woran machst du deinen eigenen Wert fest?",
+      "Wo fühlst du Druck, jemand sein zu müssen?",
+      "Wie würde sich dein Leben verändern, wenn du glauben könntest: Ich bin geliebt, bevor ich leiste?"
+    ],
+    challenge:"Schreib dir einen Satz auf: „Ich bin mehr als …“"
+  },
+  {
+    n:3, title:"Stress, Sorgen und Zukunftsangst",
+    intro:"Jesus nimmt Sorgen ernst – und lädt ein, ihnen nicht die Kontrolle zu geben.",
+    ref:"Matthäus 6,25–34",
+    verse:"„Macht euch keine Sorgen um euer Leben, was ihr essen und trinken werdet … Schaut euch die Vögel an: Sie säen nicht, sie ernten nicht, sie lagern nichts in Scheunen – und euer Vater im Himmel versorgt sie trotzdem. Seid ihr ihm nicht viel wichtiger als sie? … Macht euch also keine Sorgen um morgen. Der nächste Tag wird für sich selbst sorgen.“",
+    impulse:"In den Zwanzigern fühlt sich vieles offen an: Wo werde ich leben? Was wird aus meiner Karriere? Wen liebe ich? Was, wenn ich falsche Entscheidungen treffe? Jesus spielt diese Sorgen nicht runter. Er sagt nicht: „Ist doch alles halb so wild.“ Er sagt eher: Du musst nicht morgen schon alles geregelt haben. Es geht um Vertrauen – Schritt für Schritt. Nicht Kontrolle als Lebensstil, sondern Vertrauen als Übung.",
+    questions:[
+      "Was beschäftigt dich aktuell am meisten?",
+      "Was versuchst du gerade krampfhaft zu kontrollieren?",
+      "Was könnte es bedeuten, Gott in deine Zukunft einzubeziehen?"
+    ],
+    challenge:"Eine Sorge bewusst beim Namen nennen – und in Stille oder Gebet loslassen."
+  },
+  {
+    n:4, title:"Freundschaft und echte Nähe",
+    intro:"Viele Kontakte, wenig echte Nähe – kommt dir das bekannt vor?",
+    ref:"Johannes 15,12–15",
+    verse:"„Das ist es, was ich euch auftrage: Liebt einander so, wie ich euch geliebt habe. Es gibt keine größere Liebe, als wenn jemand sein Leben für seine Freunde hingibt … Ich nenne euch Freunde.“",
+    impulse:"Wir haben so viele Kontakte wie nie – und fühlen uns trotzdem oft allein. Jesus lebte Beziehung sehr konkret: Er aß mit Menschen, hörte zu, stellte Fragen, sprach Wahrheit auch dann, wenn sie unbequem war, und blieb treu, selbst als seine Freunde ihn enttäuschten. Freundschaft im Sinne Jesu ist mehr als gemeinsam etwas erleben. Es ist: Ich bin da, auch wenn’s nicht mehr cool ist. Diese Art von Nähe ist selten – und unfassbar wertvoll.",
+    questions:[
+      "Was macht für dich echte Freundschaft aus?",
+      "Wann fühlst du dich wirklich gesehen?",
+      "Wo könntest du ein besserer Freund oder eine bessere Freundin sein?"
+    ],
+    challenge:"Einer Person ehrlich etwas Wertschätzendes sagen."
+  },
+  {
+    n:5, title:"Liebe, Dating und Beziehungen",
+    intro:"Liebe ist mehr als Gefühl, Anziehung oder Bedürfnis.",
+    ref:"1. Korinther 13,4–7",
+    verse:"„Liebe ist geduldig und freundlich. Sie ist nicht neidisch, sie prahlt nicht und ist nicht überheblich. Sie verhält sich nicht taktlos, sucht nicht den eigenen Vorteil, lässt sich nicht zum Zorn reizen und trägt Verletzungen nicht nach … Sie hält allem stand, sie glaubt, sie hofft, sie bleibt standhaft.“",
+    impulse:"Unsere Kultur redet ständig über Liebe – aber oft meint sie Bestätigung, Anziehung oder Angst vor Einsamkeit. Dating-Apps verstärken das. Die Bibel beschreibt Liebe anders: geduldig, freundlich, nicht egoistisch, nicht stolz. Das klingt unspektakulär, ist aber radikal. Diese Art von Liebe trägt, wenn die Verliebtheit nachlässt. Sie ist weniger Gefühl, mehr Haltung. Und sie verändert nicht nur die Person, der sie gilt, sondern auch die, die sie gibt.",
+    questions:[
+      "Welche Vorstellung von Liebe prägt dich am meisten?",
+      "Was ist in Beziehungen für dich nicht verhandelbar?",
+      "Wo verwechseln Menschen Liebe mit Bedürftigkeit oder Kontrolle?"
+    ],
+    challenge:"Überlege: Welche Art Mensch möchte ich in einer Beziehung sein?"
+  },
+  {
+    n:6, title:"Schuld, Fehler und Vergebung",
+    intro:"Gott wartet nicht mit Vorwürfen, sondern mit offenen Armen.",
+    ref:"Lukas 15,11–24 (Gleichnis vom verlorenen Sohn)",
+    verse:"Ein junger Mann fordert sein Erbe ein, zieht weg und verprasst alles. Als er ganz unten ist – hungrig, einsam, beschämt – beschließt er, zu seinem Vater zurückzugehen, nicht mehr als Sohn, sondern als einfacher Arbeiter. Doch der Vater sieht ihn schon von Weitem kommen. Er läuft ihm entgegen, fällt ihm um den Hals und lässt ihn nicht einmal seine vorbereitete Rede zu Ende sagen, sondern feiert ein Fest: „Mein Sohn war tot und lebt wieder.“",
+    impulse:"Jeder trägt Dinge mit sich: Fehler, schlechte Entscheidungen, verletzende Worte, verpasste Chancen. Manches lässt sich nicht ungeschehen machen. Die Geschichte vom verlorenen Sohn zeigt einen Gott, der nicht erst die perfekte Version von dir will. Er will dich. Wenn du den ersten Schritt machst, geht er nicht stocksteif auf dich zu – er rennt los. Das ist ein anderes Gottesbild, als viele es im Kopf haben.",
+    questions:[
+      "Fällt es dir schwerer, anderen oder dir selbst zu vergeben?",
+      "Was bedeutet echte Vergebung für dich?",
+      "Wie stellst du dir Gott vor, wenn du versagst?"
+    ],
+    challenge:"Eine Sache, die du bereust, ehrlich vor Gott aussprechen."
+  },
+  {
+    n:7, title:"Freiheit",
+    intro:"Frei sein heißt nicht nur tun, was man will.",
+    ref:"Galater 5,1",
+    verse:"„Zur Freiheit hat Christus uns befreit. Bleibt also fest in dieser Freiheit und lasst euch nicht wieder ins Joch der Sklaverei spannen.“",
+    impulse:"Viele Dinge versprechen Freiheit: Geld, Sex, Reisen, Erfolg, Unabhängigkeit, Feiern, Selbstverwirklichung. Manches davon ist großartig. Aber irgendwann merkt man: Ich bin gar nicht so frei, wie ich dachte. Ich brauche Anerkennung. Ich hänge an Gewohnheiten. Ich lasse mich von Angst leiten. Jesus versteht Freiheit anders: Frei zu sein heißt, nicht von Dingen beherrscht zu werden, die einen kleiner machen, als man eigentlich gemeint ist.",
+    questions:[
+      "Was bedeutet Freiheit für dich?",
+      "Gibt es etwas, das dich innerlich unfrei macht?",
+      "Kann Glaube Freiheit schenken – oder wirkt er auf dich eher einschränkend?"
+    ],
+    challenge:"Für ein paar Stunden bewusst auf etwas verzichten, das dich oft kontrolliert."
+  },
+  {
+    n:8, title:"Social Media, Vergleich und Neid",
+    intro:"Wer nur nach Anerkennung lebt, wird innerlich instabil.",
+    ref:"Galater 1,10",
+    verse:"„Geht es mir darum, Menschen zu gefallen – oder Gott? Versuche ich, mich bei Menschen beliebt zu machen? Wenn es mir darum noch ginge, wäre ich kein Diener von Christus.“",
+    impulse:"Social Media zeigt selten das ganze Leben. Trotzdem vergleichen wir unseren stinknormalen Dienstagabend mit den Highlights von hunderten Leuten. Klar, dass das innerlich was macht. Der Glaube stellt eine andere Frage in den Raum: Nicht „Wie wirke ich?“, sondern „Wer bin ich vor Gott, wenn keiner zuschaut?“ Wer da eine Antwort findet, wird unabhängiger von Likes – ohne deshalb gleich vom Handy weglaufen zu müssen.",
+    questions:[
+      "Wann vergleichst du dich am meisten?",
+      "Welche Wirkung hat Social Media auf dein Selbstbild?",
+      "Was würde sich ändern, wenn du weniger nach Anerkennung leben müsstest?"
+    ],
+    challenge:"Heute einen schönen Moment nicht posten, sondern einfach erleben."
+  },
+  {
+    n:9, title:"Erfolg, Berufung und Sinn",
+    intro:"Dein Leben hat Wirkung – mehr, als du denkst.",
+    ref:"Matthäus 5,13–16",
+    verse:"„Ihr seid das Salz der Erde. Doch wenn das Salz seinen Geschmack verliert – womit soll man dann salzen? … Ihr seid das Licht der Welt. Eine Stadt, die auf einem Berg liegt, kann nicht verborgen bleiben … Lasst euer Licht vor den Menschen leuchten, damit sie eure guten Taten sehen.“",
+    impulse:"Viele suchen Purpose: ein Job, der etwas bedeutet, ein Leben, das nicht nur abläuft. Der christliche Glaube sagt: Sinn entsteht nicht nur durch Karriere oder Selbstverwirklichung, sondern auch dadurch, dass dein Leben für Gott und für andere Bedeutung bekommt. Salz und Licht sind kleine Bilder mit großer Wirkung: Beides verändert seine Umgebung, ohne sich selbst in den Mittelpunkt zu stellen. Vielleicht ist dein Beitrag kleiner und gleichzeitig größer, als du denkst.",
+    questions:[
+      "Was wäre für dich ein sinnvolles Leben?",
+      "Wo möchtest du einen positiven Unterschied machen?",
+      "Welche Begabung in dir könnte anderen dienen?"
+    ],
+    challenge:"Eine kleine Sache tun, die niemand sieht, aber jemandem guttut."
+  },
+  {
+    n:10, title:"Leid – warum lässt Gott das zu?",
+    intro:"Jesus bleibt nicht distanziert. Er weint mit.",
+    ref:"Johannes 11,32–35",
+    verse:"„Als Maria dorthin kam, wo Jesus war, und ihn sah, fiel sie ihm zu Füßen und sagte: ‚Herr, wärst du hier gewesen, wäre mein Bruder nicht gestorben.‘ Als Jesus sie weinen sah … wurde er innerlich tief erschüttert. ‚Wo habt ihr ihn hingelegt?‘, fragte er. Und Jesus begann zu weinen.“",
+    impulse:"Eine der schwersten Fragen ist: Wenn Gott gut ist, warum gibt es Leid, Krieg, Krankheit, früher Tod? Der christliche Glaube hat darauf keine glatte Antwort, die alles erklärt. Aber er zeigt einen Gott, der nicht fern bleibt. Jesus weint am Grab seines Freundes. Er kennt das auch von seiner Seite – Schmerz, Verrat, Tod. Vielleicht ist das nicht die Antwort, die wir wollen. Aber es ist mehr, als ein abstraktes Schicksal je geben kann.",
+    questions:[
+      "Was macht dir an Leid und Ungerechtigkeit am meisten zu schaffen?",
+      "Hast du eher das Gefühl, Gott ist nah oder fern?",
+      "Was wäre tröstlicher: ein Gott, der alles erklärt, oder ein Gott, der mitträgt?"
+    ],
+    challenge:"An eine leidende Person denken – und kurz für sie beten oder ihr schreiben."
+  },
+  {
+    n:11, title:"Gebet – reden mit Gott?",
+    intro:"Gebet muss nicht perfekt formuliert sein. Es beginnt ehrlich.",
+    ref:"Matthäus 6,9–13 (Vaterunser)",
+    verse:"„So sollt ihr beten: Unser Vater im Himmel, dein Name werde geheiligt. Dein Reich komme. Dein Wille geschehe, wie im Himmel, so auf der Erde. Gib uns heute das Brot, das wir brauchen. Und vergib uns unsere Schuld, wie auch wir denen vergeben, die an uns schuldig geworden sind. Und führe uns nicht in Versuchung, sondern befreie uns von dem Bösen.“",
+    impulse:"Viele denken bei Gebet an religiöse Floskeln oder daran, dass man irgendwie „richtig“ reden muss. Jesus zeigt ein erstaunlich einfaches Gebet: Vater, versorge uns, vergib uns, führe uns. Keine Performance. Keine schicke Sprache. Gebet ist nicht das Ausfüllen eines Formulars, sondern das Reden mit jemandem, dem du nichts vorspielen musst. Du kannst auch sagen: „Ich weiß nicht, ob du da bist.“ Das ist ehrlicher als jedes auswendig gelernte Gebet.",
+    questions:[
+      "Hast du schon mal gebetet? Wie war das?",
+      "Was würdest du Gott sagen, wenn du ganz ehrlich wärst?",
+      "Was hält Menschen davon ab zu beten?"
+    ],
+    challenge:"Einen ehrlichen Satz beten – z. B.: „Gott, wenn du da bist, zeig dich mir.“"
+  },
+  {
+    n:12, title:"Jesus – Lehrer, Vorbild oder mehr?",
+    intro:"Die zentrale Frage ist nicht „Was ist Religion?“, sondern „Wer ist Jesus?“",
+    ref:"Markus 8,27–29",
+    verse:"„Jesus ging mit seinen Jüngern in die Dörfer rund um Cäsarea Philippi. Unterwegs fragte er sie: ‚Für wen halten mich die Leute?‘ Sie antworteten: ‚Manche sagen, du bist Johannes der Täufer, andere sagen Elia, wieder andere einer der Propheten.‘ Da fragte er sie: ‚Und ihr – für wen haltet ihr mich?‘ Petrus antwortete: ‚Du bist der Christus.‘“",
+    impulse:"Viele finden Jesus sympathisch: Er hilft Armen, kritisiert Heuchelei, vergibt Schuld, liebt Außenseiter. Er passt schwer in eine Schublade. „Netter Lehrer“ greift zu kurz, denn er sagt Dinge, die kein bloßer Lehrer sagen würde. Jesus lässt diese Frage nicht offen. Er fragt persönlich: Für wen hältst du mich? Diese Frage muss nicht heute beantwortet werden – aber sie ist es wert, ehrlich gestellt zu werden.",
+    questions:[
+      "Was verbindest du mit Jesus?",
+      "Was findest du an ihm interessant, schwierig oder irritierend?",
+      "Wenn Jesus wirklich Gottes Sohn wäre – was würde das ändern?"
+    ],
+    challenge:"Einen kurzen Abschnitt aus einem Evangelium lesen, z. B. Markus 1. Findest du online sofort – einfach mal reinschauen."
+  },
+  {
+    n:13, title:"Gnade statt Perfektion",
+    intro:"Du wirst nicht geliebt, weil du perfekt bist. Du wirst verändert, weil du geliebt bist.",
+    ref:"Epheser 2,8–10",
+    verse:"„Denn aus Gnade seid ihr gerettet, durch den Glauben. Und das verdankt ihr nicht euch selbst – es ist ein Geschenk Gottes. Es beruht nicht auf eigenen Leistungen, damit niemand damit angeben kann. Wir sind sein Werk, von ihm in Christus Jesus dazu geschaffen, Gutes zu tun – ein Leben, das er schon vorher für uns vorbereitet hat.“",
+    impulse:"Viele Weltanschauungen – auch sehr säkulare – sagen im Grunde: Streng dich an, werde besser, optimiere dich, dann bist du würdig. Das Evangelium dreht das um: Du wirst nicht geliebt, weil du perfekt bist. Du wirst verändert, weil du geliebt bist. Das ist ein kompletter Perspektivwechsel. Es nimmt den Druck weg, ohne Gleichgültigkeit zu erzeugen. Wer wirklich angenommen ist, hat keine Show mehr nötig – und kann zum ersten Mal entspannt wachsen.",
+    questions:[
+      "Wo versuchst du, dir Wert oder Liebe zu verdienen?",
+      "Was ist der Unterschied zwischen Selbstoptimierung und Veränderung aus Gnade?",
+      "Warum fällt es Menschen schwer, etwas geschenkt zu bekommen?"
+    ],
+    challenge:"Heute bewusst etwas Gutes annehmen – ohne dich sofort revanchieren zu müssen."
+  },
+  {
+    n:14, title:"Entscheidung, Vertrauen und der nächste Schritt",
+    intro:"Jesus zwingt nicht. Er lädt ein.",
+    ref:"Offenbarung 3,20",
+    verse:"„Sieh doch: Ich stehe vor der Tür und klopfe an. Wenn jemand meine Stimme hört und mir die Tür öffnet, werde ich zu ihm hineingehen, und wir werden zusammen essen – er mit mir und ich mit ihm.“",
+    impulse:"Nach zwei Wochen geht es nicht darum, dass jetzt alle alles glauben müssen. Aber vielleicht ist etwas in Bewegung gekommen: eine Frage, ein Wunsch, ein Zweifel, ein leises Ja, ein neuer Gedanke. Jesus drängt sich nicht auf. Er steht nicht mit erhobenem Zeigefinger da. Er klopft an. Ob du öffnest, bleibt deine Entscheidung – heute, in einem Monat, vielleicht in einem Jahr. Wichtig ist nur: Lauf nicht weg vor deinen eigenen ehrlichen Fragen.",
+    questions:[
+      "Was ist dir in den letzten Tagen hängen geblieben?",
+      "Hat sich dein Bild von Gott oder Jesus verändert?",
+      "Was wäre ein ehrlicher nächster Schritt für dich?"
+    ],
+    challenge:"Einen nächsten Schritt formulieren: weiterfragen, beten, Bibel lesen, mit jemandem sprechen, Gottesdienst besuchen – oder Jesus bewusst einladen."
+  }
+];
+
+/* =========================================================
+   State + Storage
+   ========================================================= */
+const KEY_READ = "impulse14.read.v1";
+const KEY_THEME = "impulse14.theme.v1";
+const KEY_LAST = "impulse14.last.v1";
+
+const state = {
+  read: new Set(JSON.parse(localStorage.getItem(KEY_READ) || "[]")),
+  current: 1,
+};
+
+function saveRead(){ localStorage.setItem(KEY_READ, JSON.stringify([...state.read])); }
+function setLast(n){ localStorage.setItem(KEY_LAST, String(n)); }
+function getLast(){ return parseInt(localStorage.getItem(KEY_LAST) || "1", 10); }
+
+/* =========================================================
+   Rendering
+   ========================================================= */
+function renderProgress(){
+  const total = DAYS.length;
+  const done = state.read.size;
+  document.getElementById("bar").style.width = (done/total*100) + "%";
+  document.getElementById("progressText").textContent = `${done} von ${total} gelesen`;
+}
+
+function renderGrid(){
+  const g = document.getElementById("grid");
+  g.innerHTML = "";
+  DAYS.forEach(d => {
+    const b = document.createElement("button");
+    b.className = "day-tile" + (state.read.has(d.n) ? " done" : "");
+    b.innerHTML = `<span class="n">Tag ${d.n}</span><span class="t">${d.title}</span>`;
+    b.addEventListener("click", () => openDay(d.n));
+    g.appendChild(b);
+  });
+  // closing tile
+  const end = document.createElement("button");
+  end.className = "day-tile";
+  end.innerHTML = `<span class="n">Abschluss</span><span class="t">Danke fürs Mitmachen</span>`;
+  end.addEventListener("click", () => go("end"));
+  g.appendChild(end);
+}
+
+function renderDay(n){
+  const d = DAYS.find(x => x.n === n);
+  if(!d) return;
+  state.current = n;
+  setLast(n);
+  const isDone = state.read.has(n);
+
+  const html = `
+    <article class="day">
+      <div class="kicker">Tag ${d.n} von 14</div>
+      <h2>${d.title}</h2>
+      <p class="lead">${d.intro}</p>
+
+      <div class="section-label">Bibelstelle</div>
+      <blockquote class="verse">
+        ${d.verse}
+        <span class="ref">— ${d.ref}</span>
+      </blockquote>
+
+      <div class="section-label">Impuls</div>
+      <p>${d.impulse}</p>
+
+      <div class="section-label">Gesprächsfragen</div>
+      <ol class="questions">
+        ${d.questions.map(q => `<li>${q}</li>`).join("")}
+      </ol>
+
+      <div class="section-label">Mini-Challenge</div>
+      <div class="challenge">${d.challenge}</div>
+
+      <div class="btn-row">
+        <button class="btn ${isDone ? "done" : "primary"}" id="readBtn">
+          ${isDone ? "✓ Als gelesen markiert" : "Als gelesen markieren"}
+        </button>
+        <button class="btn" id="shareBtn">Frage teilen</button>
+      </div>
+
+      <div class="daynav">
+        <button id="prevBtn" ${n<=1 ? "disabled" : ""}>← Tag ${n-1}</button>
+        <button id="nextBtn">${n>=14 ? "Abschluss →" : "Tag "+(n+1)+" →"}</button>
+      </div>
+    </article>
+  `;
+  document.getElementById("dayContainer").innerHTML = html;
+
+  document.getElementById("readBtn").addEventListener("click", () => {
+    if(state.read.has(n)) state.read.delete(n); else state.read.add(n);
+    saveRead(); renderProgress(); renderDay(n); renderGrid();
+  });
+  document.getElementById("prevBtn").addEventListener("click", () => { if(n>1) openDay(n-1); });
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    if(n>=14) go("end"); else openDay(n+1);
+  });
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const text = `Frage des Tages (Tag ${d.n} – ${d.title}):\n• ${d.questions[Math.floor(Math.random()*d.questions.length)]}`;
+    try {
+      if(navigator.share) await navigator.share({ text });
+      else { await navigator.clipboard.writeText(text); alert("In Zwischenablage kopiert."); }
+    } catch(e){}
+  });
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* =========================================================
+   Routing
+   ========================================================= */
+function go(view){
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById("view-" + view).classList.add("active");
+  if(view === "home"){ renderProgress(); renderGrid(); }
+}
+function openDay(n){ renderDay(n); go("day"); }
+
+/* =========================================================
+   Random question
+   ========================================================= */
+const allQuestions = DAYS.flatMap(d => d.questions.map(q => ({q, day:d.n, title:d.title})));
+function randomQ(){
+  const r = allQuestions[Math.floor(Math.random()*allQuestions.length)];
+  document.getElementById("randomQ").textContent = `„${r.q}“  — Tag ${r.day}: ${r.title}`;
+}
+
+/* =========================================================
+   Theme
+   ========================================================= */
+function applyTheme(t){
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem(KEY_THEME, t);
+}
+(function initTheme(){
+  const saved = localStorage.getItem(KEY_THEME);
+  if(saved) applyTheme(saved);
+  else if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) applyTheme("dark");
+})();
+
+/* =========================================================
+   Bindings
+   ========================================================= */
+document.getElementById("themeBtn").addEventListener("click", () => {
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+});
+document.getElementById("backBtn").addEventListener("click", () => go("home"));
+document.getElementById("continueBtn").addEventListener("click", () => {
+  const last = getLast();
+  openDay(Math.min(Math.max(last,1),14));
+});
+document.getElementById("fabBtn").addEventListener("click", () => {
+  randomQ();
+  document.getElementById("sheet").classList.add("open");
+});
+document.getElementById("anotherBtn").addEventListener("click", randomQ);
+document.getElementById("closeSheet").addEventListener("click", () => {
+  document.getElementById("sheet").classList.remove("open");
+});
+document.getElementById("sheet").addEventListener("click", (e) => {
+  if(e.target.id === "sheet") e.currentTarget.classList.remove("open");
+});
+
+/* Init */
+renderProgress();
+renderGrid();
+</script>
+</body>
+</html>
